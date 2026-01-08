@@ -1,0 +1,44 @@
+.register-container {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+
+.register-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.animation-box {
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.register-btn {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border: none;
+  padding: 10px;
+  font-weight: 600;
+}
+
+.register-btn:hover {
+  opacity: 0.9;
+}
+
+.login-link {
+  color: #4f46e5;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .animation-box {
+    display: none;
+  }
+}
