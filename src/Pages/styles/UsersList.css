@@ -1,0 +1,36 @@
+.users-card {
+  border-radius: 14px;
+  border: none;
+  background: #ffffff;
+}
+
+/* Title */
+.users-title {
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 20px;
+}
+
+/* Loader */
+.users-loader {
+  text-align: center;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* Table */
+.users-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.users-table thead {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px;
+  vertical-align: middle;
+}
