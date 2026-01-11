@@ -1,12 +1,93 @@
-# React + Vite
+# 🏥 Doctor Appointment Management System (MERN)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **full-stack Doctor Appointment Management System** built using the **MERN stack** (MongoDB, Express, React, Node.js).  
+The system supports **role-based access** for **Admin**, **Doctor**, and **User (Patient)** with dashboards, appointment handling, and profile management.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+### 👤 Authentication & Authorization
+- User registration & login (JWT based)
+- Role-based access control (Admin / Doctor / User)
+- Secure protected routes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+### 🧑‍⚕️ Doctor Features
+- Doctor dashboard
+  - Total appointments
+  - Total unique patients
+- View assigned appointments
+- Update appointment status (Accept / Reject / Complete)
+- Manage profile with image upload
+
+---
+
+### 👨‍💼 Admin Features
+- Admin dashboard
+- View all users
+- View all doctors
+- Doctor application approval / rejection
+- View all appointments with:
+  - Doctor name
+  - Patient name
+  - Status
+  - Date & time
+
+---
+
+### 👨‍👩‍👧 User (Patient) Features
+- User dashboard
+- Browse doctors (specialist, fees)
+- Book appointments
+- View appointment history
+- Update profile & profile image
+
+---
+
+### 📅 Appointment Management
+- Create appointments
+- Update appointments (user)
+- Status update by doctor
+- Admin view of all appointments
+- Prevent unauthorized updates
+
+---
+
+### 🖼️ Profile Management
+- Upload profile image (Multer)
+- Update profile details
+- Automatically deletes old profile image on update
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React
+- React Router
+- Axios
+- React Bootstrap
+- React Toastify
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Multer (file uploads)
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the **backend** folder:
+
+```env
+PORT=7008
+DB_URL=your_mongodb_connection_string
+SECRET_KEY=your_jwt_secret_key
+JWT_EXPIRES_IN=1d
+BASE_URL=http://localhost:7008/
