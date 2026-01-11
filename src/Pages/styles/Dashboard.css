@@ -1,0 +1,15 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-title {
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 25px;
+}
+
+.dashboard-loader {
+  text-align: center;
+  color: #4f46e5;
+  font-weight: 600;
+}

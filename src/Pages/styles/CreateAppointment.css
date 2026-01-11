@@ -1,0 +1,31 @@
+.create-appointment-card {
+  max-width: 520px;
+  border-radius: 14px;
+  border: none;
+  background: #ffffff;
+}
+
+.appointment-title {
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 20px;
+}
+
+/* Button */
+.appointment-btn {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border: none;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.appointment-btn:hover {
+  opacity: 0.9;
+}
+
+/* Loader */
+.appointment-loader {
+  text-align: center;
+  color: #4f46e5;
+  font-weight: 600;
+}

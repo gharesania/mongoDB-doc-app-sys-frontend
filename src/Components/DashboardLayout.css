@@ -1,0 +1,42 @@
+.dashboard-layout {
+  background: #f5f7fb;
+}
+
+/* Sidebar container */
+.sidebar-wrapper {
+  background: linear-gradient(180deg, #4f46e5, #6366f1);
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+/* Main content area */
+.content-wrapper {
+  background-color: #f9fafb;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* Page headings inside dashboard */
+.content-wrapper h4 {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+/* Scrollbar styling (optional, modern look) */
+.content-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content-wrapper::-webkit-scrollbar-thumb {
+  background-color: #c7d2fe;
+  border-radius: 10px;
+}
+
+
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    position: fixed;
+    z-index: 1050;
+  }
+}

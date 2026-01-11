@@ -1,0 +1,26 @@
+.dashboard-page-loader {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* Content wrapper for smooth transitions */
+.dashboard-content {
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+/* Subtle animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

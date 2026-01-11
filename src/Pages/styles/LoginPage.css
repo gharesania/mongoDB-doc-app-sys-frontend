@@ -8,6 +8,15 @@
   background-color: #ffffff;
 }
 
+.login-card h1 {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 16px;
+  margin: 0;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
 .animation-box {
   background: #eef2ff;
   display: flex;

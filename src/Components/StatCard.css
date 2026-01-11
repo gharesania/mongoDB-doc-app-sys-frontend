@@ -1,0 +1,27 @@
+.stat-card {
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #ffffff, #eef2ff);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(79, 70, 229, 0.15);
+}
+
+.stat-title {
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+.stat-icon {
+  font-size: 32px;
+  color: #6366f1;
+}

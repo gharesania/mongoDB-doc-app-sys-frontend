@@ -1,0 +1,38 @@
+.menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #e0e7ff;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.menu-btn.active {
+  background: #ffffff;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.menu-btn.danger {
+  color: #fecaca;
+}
+
+.menu-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fee2e2;
+}
+
+.menu-icon {
+  font-size: 18px;
+}

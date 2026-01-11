@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { toast} from "react-toastify";
+import { toast } from "react-toastify";
 import { Container, Row, Col, Card, Form, Button } from "react-bootstrap";
 import Lottie from "lottie-react";
 import registerAnimation from "../../assets/loginAnimation.json"; // SAME animation
@@ -56,7 +56,7 @@ const RegisterPage = () => {
         toast.error(res.data.msg);
       }
     } catch (error) {
-      console.log(error)
+      console.log(error);
       toast.error(error.response?.data?.msg || "Registration failed");
     }
   };
@@ -67,6 +67,9 @@ const RegisterPage = () => {
       <Row className="justify-content-center align-items-center min-vh-100">
         <Col lg={9}>
           <Card className="register-card shadow-lg">
+            {/* <h1 className="text-center">
+              Doctor Appointment Management System
+            </h1> */}
             <Row className="g-0">
               {/* Animation */}
               <Col md={5} className="animation-box">

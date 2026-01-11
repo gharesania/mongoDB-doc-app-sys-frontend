@@ -42,6 +42,10 @@ const LoginPage = () => {
       <Row className="justify-content-center align-items-center min-vh-100">
         <Col lg={8}>
           <Card className="login-card shadow-lg">
+            {/* <h1 className="text-center">
+              Doctor Appointment Management System
+            </h1> */}
+
             <Row className="g-0">
               {/* Animation Section */}
               <Col md={6} className="animation-box">

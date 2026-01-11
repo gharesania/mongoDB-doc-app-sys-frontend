@@ -1,0 +1,26 @@
+.dashboard-home {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Loader */
+.dashboard-home-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* Subtle page animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

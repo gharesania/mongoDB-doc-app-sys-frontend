@@ -1,0 +1,83 @@
+/* =========================
+   CARD
+========================= */
+.doctors-card {
+  border-radius: 14px;
+  border: none;
+  background: #ffffff;
+}
+
+/* =========================
+   TITLE
+========================= */
+.doctors-title {
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   LOADER
+========================= */
+.doctors-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.doctors-loader p {
+  margin-top: 10px;
+}
+
+/* =========================
+   TABLE
+========================= */
+.doctors-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.doctors-table thead {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+}
+
+.doctors-table th,
+.doctors-table td {
+  padding: 12px;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+/* Hover effect */
+.doctors-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Name emphasis */
+.doctors-table td:nth-child(2) {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Email muted */
+.doctors-table td:nth-child(3) {
+  color: #6b7280;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .doctors-table th,
+  .doctors-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
