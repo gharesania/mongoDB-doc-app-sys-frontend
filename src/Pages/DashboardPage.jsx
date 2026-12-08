@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Spinner } from "react-bootstrap";
 import DashboardLayout from "../Components/DashboardLayout";
-import { getUserInfo } from "../../api/userAPI";
+import { getUserInfo } from "../api/userAPI";
 
 // Pages
 import DashboardHome from "../Pages/DashboardHome";

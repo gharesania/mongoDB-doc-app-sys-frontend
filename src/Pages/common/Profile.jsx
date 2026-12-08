@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Card, Spinner, Button, Form } from "react-bootstrap";
 import { toast } from "react-toastify";
-import { updateProfile} from "../../../api/userAPI";
+import { updateProfile} from "../../api/userAPI";
 import "../styles/Profile.css";
 
 const Profile = ({ user, onProfileUpdate }) => {

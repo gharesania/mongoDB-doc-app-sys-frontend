@@ -4,7 +4,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { Container, Row, Col, Card, Form, Button } from "react-bootstrap";
 import Lottie from "lottie-react";
 import loginAnimation from "../../assets/loginAnimation.json"; // download JSON from lottiefiles
-import { loginUser } from "../../api/userApi";
+import { loginUser } from "../../api/userAPI";
 import "../styles/LoginPage.css";
 
 const LoginPage = () => {

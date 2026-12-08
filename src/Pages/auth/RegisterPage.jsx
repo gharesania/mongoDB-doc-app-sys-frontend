@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { Container, Row, Col, Card, Form, Button } from "react-bootstrap";
 import Lottie from "lottie-react";
 import registerAnimation from "../../assets/loginAnimation.json"; // SAME animation
-import { registerUser } from "../../api/userApi";
+import { registerUser } from "../../api/userAPI";
 import "../styles/RegisterPage.css";
 
 const RegisterPage = () => {

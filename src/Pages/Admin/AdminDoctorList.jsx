@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card, Spinner, Form, Row, Col, Badge } from "react-bootstrap";
 import { toast } from "react-toastify";
-import { getAllDoctors } from "../../../api/userAPI";
+import { getAllDoctors } from "../../api/userAPI";
 import "../styles/DoctorsList.css";
 
 const AdminDoctorsList = () => {

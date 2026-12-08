@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { getAllUsers } from "../../../api/userAPI";
+import { getAllUsers } from "../../api/userAPI";
 import { Spinner, Card, Form } from "react-bootstrap";
 import "../styles/UsersList.css";
 

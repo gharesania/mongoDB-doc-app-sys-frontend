@@ -6,7 +6,7 @@ import "../styles/CreateAppointment.css";
 
 import { createAppointment } from "../../api/appointmentApi";
 
-import { getAllDoctors } from "../../../api/userAPI";
+import { getAllDoctors } from "../../api/userAPI";
 
 const CreateAppointment = () => {
   const [doctors, setDoctors] = useState([]);

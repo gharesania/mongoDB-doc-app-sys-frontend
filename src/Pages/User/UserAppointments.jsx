@@ -9,7 +9,7 @@ import {
   updateAppointment,
 } from "../../api/appointmentApi";
 import "../styles/Appointments.css";
-import { getAllDoctors } from "../../../api/userAPI";
+import { getAllDoctors } from "../../api/userAPI";
 
 const UserAppointments = () => {
   const [appointments, setAppointments] = useState([]);
