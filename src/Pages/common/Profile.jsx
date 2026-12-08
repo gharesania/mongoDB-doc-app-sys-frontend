@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, Spinner, Button, Form } from "react-bootstrap";
 import { toast } from "react-toastify";
-import { updateProfile } from "../../api/userAPI";
+import { updateProfile} from "../../../api/userAPI";
 import "../styles/Profile.css";
 
-const Profile = ({ user }) => {
+const Profile = ({ user, onProfileUpdate }) => {
   const [editMode, setEditMode] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -16,6 +16,17 @@ const Profile = ({ user }) => {
   });
 
   const [imageFile, setImageFile] = useState(null);
+
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        name: user.name || "",
+        address: user.address || "",
+        contactNumber: user.contactNumber || "",
+        gender: user.gender || "",
+      });
+    }
+  }, [user]);
 
   if (!user) {
     return (
@@ -44,10 +55,9 @@ const Profile = ({ user }) => {
     try {
       const payload = new FormData();
 
-      payload.append("name", formData.name);
-      payload.append("address", formData.address);
-      payload.append("contactNumber", formData.contactNumber);
-      payload.append("gender", formData.gender);
+      Object.entries(formData).forEach(([key, value]) => {
+        payload.append(key, value);
+      });
 
       if (imageFile) {
         payload.append("userImage", imageFile);
@@ -57,10 +67,12 @@ const Profile = ({ user }) => {
 
       if (res.data.success) {
         toast.success(res.data.msg);
-        setEditMode(false);
 
-        // Optional: force reload user info
-        // window.location.reload();
+        // Fetch updated user information
+        await onProfileUpdate();
+
+        setImageFile(null);
+        setEditMode(false);
       }
     } catch (error) {
       toast.error(error.response?.data?.msg || "Profile update failed");
@@ -79,7 +91,10 @@ const Profile = ({ user }) => {
           <div className="profile-header">
             <div className="profile-avatar">
               {user.imagePath ? (
-                <img src={user.imagePath} alt="Profile" />
+                <img
+                  src={`http://localhost:7008${user.imagePath}`}
+                  alt="Profile"
+                />
               ) : (
                 <span>{user.name?.charAt(0)}</span>
               )}

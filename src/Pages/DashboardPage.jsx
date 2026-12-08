@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Spinner } from "react-bootstrap";
 import DashboardLayout from "../Components/DashboardLayout";
-import { getUserInfo } from "../api/userAPI";
+import { getUserInfo } from "../../api/userAPI";
 
 // Pages
 import DashboardHome from "../Pages/DashboardHome";
@@ -55,7 +55,7 @@ const DashboardPage = () => {
       case "dashboard":
         return <DashboardHome user={user} />;
       case "profile":
-        return <Profile user={user} />;
+        return <Profile user={user} onProfileUpdate={fetchUser} />;
       case "appointments":
         if (user.role === "Doctor") return <DoctorAppointments />;
         if (user.role === "Admin") return <AllAppointments />;
@@ -63,12 +63,12 @@ const DashboardPage = () => {
       case "create-appointment":
         return <CreateAppointment />;
       case "doctors":
-        if(user.role === "Admin") return <AdminDoctorsList/>;
+        if (user.role === "Admin") return <AdminDoctorsList />;
         return <DoctorsList />;
       case "doctor-approval":
         return <AdminDoctorApproval />;
       case "users":
-        if(user.role === "Admin") return <UsersList />;
+        if (user.role === "Admin") return <UsersList />;
       case "apply-doctor":
         return <ApplyDoctor />;
       case "notifications":

@@ -3,9 +3,13 @@ import { toast } from "react-toastify";
 import { Button, Spinner, Modal, Form } from "react-bootstrap";
 import { FiEdit } from "react-icons/fi";
 import { MdDelete } from "react-icons/md";
-import { deleteAppointment, getAppointmentsByUser, updateAppointment } from "../../api/appointmentApi";
+import {
+  deleteAppointment,
+  getAppointmentsByUser,
+  updateAppointment,
+} from "../../api/appointmentApi";
 import "../styles/Appointments.css";
-import { getAllDoctors } from "../../api/userAPI";
+import { getAllDoctors } from "../../../api/userAPI";
 
 const UserAppointments = () => {
   const [appointments, setAppointments] = useState([]);
@@ -16,7 +20,6 @@ const UserAppointments = () => {
   const [doctorId, setDoctorId] = useState("");
   const [show, setShow] = useState(false);
 
-  getAllDoctors
   const fetchAppointments = async () => {
     try {
       const res = await getAppointmentsByUser();
@@ -30,10 +33,18 @@ const UserAppointments = () => {
 
   const fetchDoctors = async () => {
     try {
-      const res = await getDoctorList();
-      if (res.data.success) setDoctors(res.data.doctors);
-    } catch {
-      toast.error("Failed to load doctors");
+      const res = await getAllDoctors();
+
+      console.log("Doctors API Response:", res.data);
+
+      if (res.data.success) {
+        setDoctors(res.data.doctors || []);
+      } else {
+        toast.error("Failed to load doctors");
+      }
+    } catch (error) {
+      console.error("Fetch Doctors Error:", error);
+      toast.error(error.response?.data?.msg || "Failed to load doctors");
     }
   };
 
@@ -49,8 +60,16 @@ const UserAppointments = () => {
     }
 
     setSelectedAppointment(appt);
-    setDateTimeInput(new Date(appt.dateTime).toISOString().slice(0, 16));
-    setDoctorId(appt.doctorId?._id); // ✅ FIX
+
+    const localDateTime = new Date(
+      new Date(appt.dateTime).getTime() -
+        new Date(appt.dateTime).getTimezoneOffset() * 60000,
+    )
+      .toISOString()
+      .slice(0, 16);
+
+    setDateTimeInput(localDateTime);
+    setDoctorId(appt.doctorId?._id);
     setShow(true);
   };
 
@@ -147,8 +166,8 @@ const UserAppointments = () => {
               onChange={(e) => setDoctorId(e.target.value)}
             >
               {doctors.map((doc) => (
-                <option key={doc._id} value={doc._id}>
-                  Dr. {doc.name}
+                <option key={doc._id} value={doc.userId}>
+                  Dr. {doc.name} | {doc.specialist} | ₹{doc.fees}
                 </option>
               ))}
             </Form.Select>

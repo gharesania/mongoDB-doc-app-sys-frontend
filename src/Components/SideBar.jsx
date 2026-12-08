@@ -18,13 +18,13 @@ const SIDEBAR_CONFIG = {
     { key: "doctor-approval", label: "Doctor Applications", icon: <FaUserMd /> },
     { key: "doctors", label: "All Doctors", icon: <FaUserMd /> },
     { key: "users", label: "All Users", icon: <FaUsers /> },
-    { key: "notifications", label: "Notifications", icon: <FaBell /> },
+    // { key: "notifications", label: "Notifications", icon: <FaBell /> },
     { key: "profile", label: "Profile", icon: <FaRegUser /> },
   ],
   doctor: [
     { key: "dashboard", label: "Dashboard", icon: <FaChartBar /> },
     { key: "appointments", label: "My Appointments", icon: <FaCalendarAlt /> },
-    { key: "notifications", label: "Notifications", icon: <FaBell /> },
+    // { key: "notifications", label: "Notifications", icon: <FaBell /> },
     { key: "profile", label: "Profile", icon: <FaRegUser /> },
   ],
   user: [
@@ -32,7 +32,7 @@ const SIDEBAR_CONFIG = {
     { key: "create-appointment", label: "Book Appointment", icon: <FaPlus /> },
     { key: "appointments", label: "My Appointments", icon: <FaCalendarAlt /> },
     { key: "apply-doctor", label: "Apply for Doctor", icon: <FaUserMd /> },
-    { key: "notifications", label: "Notifications", icon: <FaBell /> },
+    // { key: "notifications", label: "Notifications", icon: <FaBell /> },
     { key: "profile", label: "Profile", icon: <FaRegUser /> },
   ],
 };

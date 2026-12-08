@@ -14,3 +14,7 @@ export const updateDoctorStatus = (docID, data) => {
 export const getDoctorApplications = () => {
   return axiosInstance.get("/doctor/docApplyList");
 };
+
+export const getMyDoctorApplication = () => {
+  return axiosInstance.get("/doctor/myApplication");
+};

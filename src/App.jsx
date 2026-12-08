@@ -1,14 +1,16 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import LoginPage from "./Pages/auth/LoginPage";
 import RegisterPage from "./Pages/auth/RegisterPage";
 import DashboardPage from "./Pages/DashboardPage";
 import ProtectedRoute from "./Components/ProtectedRoute";
-import { ToastContainer, Bounce } from "react-toastify";
 import NotFound from "./Pages/common/NotFound";
+
+import { ToastContainer, Bounce } from "react-toastify";
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <ToastContainer
         position="top-right"
         autoClose={2000}
@@ -22,20 +24,21 @@ function App() {
         theme="light"
         transition={Bounce}
       />
-      <BrowserRouter>
-        <Routes>
-          {/* PUBLIC ROUTES */}
-          <Route path="/" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="*" element={<NotFound/>}/>
 
-          {/* PROTECTED ROUTES */}
-          <Route element={<ProtectedRoute />}>
-            <Route path="/dashboard" element={<DashboardPage />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+        </Route>
+
+        {/* 404 Route */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

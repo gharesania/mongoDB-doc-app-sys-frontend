@@ -38,7 +38,9 @@ const RegisterPage = () => {
     data.append("contactNumber", formData.contactNumber);
     data.append("address", formData.address);
     data.append("gender", formData.gender);
-    data.append("userImage", formData.userImage);
+    if (formData.userImage) {
+      data.append("userImage", formData.userImage);
+    }
     console.log("Register Data:", formData);
     // Object.keys(formData).forEach((key) => {
     //   if (formData[key]) {
